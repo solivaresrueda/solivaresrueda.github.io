@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sergio Olivares-Rueda</title>
 <meta name="description" content="Sergio Olivares-Rueda, designer for print, digital and email in Orlando, FL. Flip through the travel magazines he art directed, browse his ads, explore a Figma file and watch his production automation run.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solivaresrueda.github.io/">
+<meta property="og:site_name" content="Sergio Olivares-Rueda">
+<meta property="og:title" content="Sergio Olivares-Rueda, designer for print, digital and email">
+<meta property="og:description" content="Sergio Olivares-Rueda, designer for print, digital and email in Orlando, FL. Flip through the travel magazines he art directed, browse his ads, explore a Figma file and watch his production automation run.">
+<meta property="og:image" content="https://solivaresrueda.github.io/img/og-doodle.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Doodle of Sergio cheering at his desk next to a poster he just designed">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sergio Olivares-Rueda, designer for print, digital and email">
+<meta name="twitter:description" content="Sergio Olivares-Rueda, designer for print, digital and email in Orlando, FL. Flip through the travel magazines he art directed, browse his ads, explore a Figma file and watch his production automation run.">
+<meta name="twitter:image" content="https://solivaresrueda.github.io/img/og-doodle.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2715%27 fill=%27%23E80185%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272.5%27/%3E%3Cpath d=%27M16 4v24M4 16h24%27 stroke=%27%23fff%27 stroke-width=%272.5%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,6 +122,14 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
 .covs button img{width:100%;height:100%;object-fit:cover}
 .covs button[aria-pressed=true]{border-color:var(--ink);transform:translateY(-3px)}
 .covs button:focus-visible{outline:3px solid var(--ink)}
+.hero .doodle{margin:0}
+@media(max-width:960px){.hero .doodle{order:-1;max-width:560px}}
+.presscheck{background:var(--lav)}
+.pgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:center}
+.presscheck h2{font-size:clamp(38px,5.2vw,66px);font-stretch:125%;font-weight:900;margin:0 0 16px}
+.presscheck p{font-size:18.5px;max-width:44ch;margin:0}
+.presscheck .press{max-width:640px;justify-self:end;width:100%}
+@media(max-width:960px){.pgrid{grid-template-columns:minmax(0,1fr)}.presscheck .press{justify-self:start}}
 .press figcaption{margin-top:20px;font-size:15px;font-weight:600;max-width:52ch}
 @media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr)}.press{max-width:560px}}
 @media(max-width:460px){.sheet{padding:26px 16px 14px;box-shadow:6px 6px 0 var(--sky)}.pcm{grid-template-columns:minmax(0,1fr)}.plates{grid-template-columns:repeat(4,minmax(0,1fr))}.plate canvas{width:100%;height:auto;aspect-ratio:64/85}.covs{margin-left:0}}
@@ -122,6 +144,15 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
    <p class="sub">12+ years in print and digital advertising, plus seven years as Creative Director of two travel magazines. At home in InDesign, Illustrator, Photoshop and Figma, and in the Python and Apps Script that keep production moving.</p>
    <div class="ctas"><a class="btn pk" href="#magazines">Flip through my magazines</a><a class="btn ik" href="#automation" style="--sh:var(--sun)">Watch the automation run</a></div>
    <p class="reach"><a href="mailto:SergioOlivaresRueda@gmail.com">SergioOlivaresRueda@gmail.com</a><a href="tel:+15613708356">561-370-8356</a></p>
+  </div>
+  <figure class="doodle hdood"><img src="img/doodle-desk.svg" width="1010" height="706" fetchpriority="high" decoding="async" alt="Doodle of Sergio typing at his desk while a poster designs itself on his monitor, then cheering when it is approved"></figure>
+ </div>
+</section>
+<section class="band presscheck" aria-labelledby="ph">
+ <div class="in pgrid">
+  <div>
+   <h2 id="ph">Press check</h2>
+   <p>A magazine cover, printed from four ink plates. Switch the plates on and off, knock them out of register, or move over the cover with the loupe to see the halftone dots a printer sees.</p>
   </div>
   <figure class="press" id="press">
    <div class="sheet">
@@ -145,7 +176,6 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
      <div class="covs" role="group" aria-label="Choose a cover"></div>
     </div>
    </div>
-   <figcaption>Press check: switch the four ink plates on and off, knock them out of register, or move over the cover with the loupe to see the halftone dots a printer sees.</figcaption>
   </figure>
  </div>
 </section>
@@ -717,7 +747,6 @@ dialog.lb::backdrop{background:rgba(20,20,20,.9)}
  <div class="in">
   <div class="agrid">
    <div class="bio">
-    <figure class="doodle"><img src="img/doodle-desk.svg" width="1010" height="706" loading="lazy" decoding="async" alt="Doodle of Sergio typing at his desk while a poster designs itself on his monitor, then cheering when it is approved"></figure>
     <h2 id="bh">Hi, I'm Sergio.</h2>
     <p>I've spent 12+ years turning a client's copy, logo and a few photos into ads people act on, and art directing two travel magazines from cover to back page.</p>
     <p>Lately I build the tools behind the work too: scripts that check every link, slice the proofs and draft the client emails, so the team spends its time on design instead of copy and paste. I live in Orlando and work fully remote.</p>
