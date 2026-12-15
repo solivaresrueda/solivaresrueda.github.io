@@ -54,6 +54,10 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
 .links a{flex:none;display:flex;align-items:center;gap:7px;padding:10px 12px;font-weight:650;font-size:15px;border-radius:99px;white-space:nowrap;transition:background .2s}
 .links a i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px var(--ink)}
 .links a:hover,.links a.on{background:var(--lav)}
+.links a.gm .gstar{flex:none;width:15px;height:15px}
+.links a.gm:hover .gstar{transform:rotate(72deg) scale(1.15);transition:transform .3s}
+.btn.sn{background:var(--sun);color:var(--ink)}.btn.sn svg{width:24px;height:24px;flex:none}
+.btn.sn:hover svg{animation:pad .5s ease-in-out}@keyframes pad{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 .nav .btn{min-height:40px;padding:7px 14px;font-size:15px;box-shadow:3px 3px 0 var(--ink);flex:none}
 @media(max-width:900px){.nav{flex-wrap:wrap;gap:0 10px;padding-top:6px}.links{order:3;width:calc(100% + 16px);margin:0 -8px;padding-bottom:4px}.nav .btn{margin-left:auto}}
 @media(max-width:520px){.nav{min-height:54px}.brand{font-size:16px;gap:8px}.brand svg{width:18px;height:18px}.nav .btn{min-height:36px;padding:5px 12px;font-size:14px}.links a{padding:8px 10px;font-size:14px}}
@@ -67,6 +71,7 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
    <a href="#work" style="--c:var(--hot)"><i></i>Ads</a>
    <a href="#figma" style="--c:var(--sun)"><i></i>Figma</a>
    <a href="#automation" style="--c:var(--ink)"><i></i>Automation</a>
+   <a href="game.html" class="gm"><svg class="gstar" viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,0.8 8.8,4.9 13.2,5.2 9.8,8.1 10.9,12.5 7,10.1 3.1,12.5 4.2,8.1 0.8,5.2 5.2,4.9" fill="#F7DA32" stroke="#141414" stroke-width="1.4" stroke-linejoin="round"/></svg>Game</a>
    <a href="#about" style="--c:var(--teal)"><i></i>About</a>
    <a href="#contact" style="--c:var(--sky)"><i></i>Contact</a>
   </nav>
@@ -76,7 +81,7 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
 
 <style>
 .band.hero{padding-top:clamp(28px,4.5vw,64px)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);gap:clamp(28px,4vw,64px);align-items:center}
 .kick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;font-weight:650;font-size:15px}
 .kick span{padding:5px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff}
 .kick span.live{background:var(--teal);display:flex;gap:8px;align-items:center}
@@ -87,7 +92,8 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
 .lede{font-size:clamp(21px,2.2vw,28px);font-weight:700;font-stretch:104%;line-height:1.22;margin:0 0 16px;max-width:30ch}
 .lede mark{background:var(--sun);color:inherit;padding:0 .12em;border-radius:3px}
 .sub{max-width:54ch;color:var(--ink)}
-.ctas{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}.ctas .btn{padding-left:16px;padding-right:16px}
+@media(min-width:961px) and (max-width:1360px){.ctas .btn{font-size:15px;padding-left:13px;padding-right:13px}.btn.sn svg{width:21px;height:21px}}
 .reach{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:650;font-size:15px}
 .reach a{border-bottom:2px solid var(--hot)}
 .tg{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:700;font-size:14px;cursor:pointer}
@@ -104,7 +110,7 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
    <h1 id="name"><span>Sergio</span><span>Olivares-Rueda</span></h1>
    <p class="lede">I design magazines, ads and emails, then <mark>build the tools</mark> that get them out the door.</p>
    <p class="sub">12+ years in print and digital advertising, plus seven years as Creative Director of two travel magazines. At home in InDesign, Illustrator, Photoshop and Figma, and in the Python and Apps Script that keep production moving.</p>
-   <div class="ctas"><a class="btn pk" href="#magazines">Flip through my magazines</a><a class="btn ik" href="#automation" style="--sh:var(--sun)">Watch the automation run</a></div>
+   <div class="ctas"><a class="btn pk" href="#magazines">Flip through my magazines</a><a class="btn ik" href="#automation" style="--sh:var(--sun)">Watch the automation run</a><a class="btn sn" href="game.html" style="--sh:var(--hot)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.7 3.4a2.5 2.5 0 0 1-4.4 1L14.6 16H9.4l-2.2 2.4a2.5 2.5 0 0 1-4.4-1L2.1 14A5 5 0 0 1 7 8Z" fill="#fff" stroke="#141414" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 10.5v4M5.5 12.5h4" stroke="#141414" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.2" cy="11.4" r="1.2" fill="#E80185"/><circle cx="18" cy="13.8" r="1.2" fill="#01AE81"/></svg>Bored? Play my game</a></div>
    <p class="reach"><a href="mailto:SergioOlivaresRueda@gmail.com">SergioOlivaresRueda@gmail.com</a><a href="tel:+15613708356">561-370-8356</a></p>
   </div>
   <figure class="doodle hdood"><img src="img/doodle-desk.svg" width="1010" height="624" fetchpriority="high" decoding="async" alt="Doodle of Sergio typing at his desk while his pup sploots beside him and a poster designs itself on his monitor, then both cheering when it is approved"></figure>
