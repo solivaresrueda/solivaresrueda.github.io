@@ -491,10 +491,25 @@ function posterSVG(p){
 const drawPoster=()=>{posterG.innerHTML=posterSVG(st.p)};
 
 /* ---------- sound ---------- */
-function beep(f1,f2,d,type='sine',vol=.08,delay=0){if(!sound||!ac)return;try{const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+function beep(f1,f2,d,type='sine',vol=.08,delay=0){if(!sound||!ac)return;try{const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
 const SFX={good:()=>{beep(660,990,.1);beep(990,1320,.12,'sine',.08,.07)},bad:()=>{beep(240,110,.3,'square',.045);beep(900,500,.12,'sawtooth',.03)},tap:()=>beep(520,880,.07,'triangle',.08),coin:()=>{beep(1046,1568,.06,'square',.03);beep(1568,2093,.08,'square',.025,.05)},
  woof:()=>{beep(330,170,.11,'sawtooth',.035);beep(350,180,.13,'sawtooth',.035,.15)},win:()=>[523,659,784,1047].forEach((f,i)=>beep(f,f,.2,'triangle',.07,i*.11)),lose:()=>[392,311].forEach((f,i)=>beep(f,f*.96,.32,'triangle',.06,i*.24)),note:()=>beep(880,660,.15,'square',.03),
  count:()=>beep(784,784,.12,'square',.04),go:()=>[784,1047,1319].forEach((f,i)=>beep(f,f,.14,'square',.045,i*.06))};
+/* combo sounds: each catch in a row climbs a pentatonic ladder and gets richer */
+const PENTA=[0,2,4,7,9],noteHz=n=>523.25*Math.pow(2,(Math.floor(n/5)*12+PENTA[n%5])/12);
+let nbuf=null;
+function noise(d,f1,f2,vol=.05,delay=0){if(!sound||!ac)return;try{if(!nbuf){nbuf=ac.createBuffer(1,Math.floor(ac.sampleRate*.6),ac.sampleRate);const c=nbuf.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+ const t=ac.currentTime+delay,src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();src.buffer=nbuf;bp.type='bandpass';bp.Q.value=1.4;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(bp).connect(g).connect(ac.destination);src.start(t);src.stop(t+d+.03)}catch(e){}}
+function comboSound(n,quick){
+ const f=noteHz(Math.min(n-1,9)),k=quick?.7:1,v=quick?.75:1;
+ if(n<3)beep(f,f*1.01,.13*k,'triangle',.09*v);
+ else if(n<6){beep(f,f,.14*k,'square',.035*v);beep(f*1.5,f*1.5,.14*k,'triangle',.06*v,.012)}
+ else if(n<9){[1,1.25,1.5].forEach((m,i)=>beep(f*m,f*m,.1*k,'square',.035*v,i*.045*k));beep(f*2,f*2.03,.2*k,'sine',.05*v,.13*k)}
+ else{[1,1.25,1.5,2].forEach((m,i)=>beep(f*m,f*m*1.01,.11*k,'square',.032*v,i*.04*k));beep(f*2,f*2.6,.32*k,'sine',.04*v,.16*k);noise(.28*k,1800,9000,.045*v,.04)}
+}
+function levelUp(x){const b=[0,0,523.25,659.25,783.99][x]||783.99;[1,1.25,1.5,2].forEach((m,i)=>beep(b*m,b*m,.15,'square',.05,i*.075));beep(b*2,b*3,.45,'sine',.045,.3);noise(.5,1200,10000,.07,.06)}
+function comboBreak(n){if(n<3)return;beep(440,110,.5,'sawtooth',.04);beep(415,104,.5,'square',.025,.04)}
 function startBeat(){stopBeat();let n=0;beat=setInterval(()=>{if(mode!=='bonus')return;const bass=[110,110,147,147,165,165,131,131][n%8];beep(bass,bass*.98,.11,'square',.03);if(n%2)beep(4200,3800,.02,'triangle',.022);if(n%4===0){const m=[523,659,784,988][(n/4|0)%4];beep(m,m,.09,'triangle',.035)}n++},140)}
 function stopBeat(){clearInterval(beat);beat=0}
 
@@ -537,12 +552,12 @@ function caught(it){
  if(it.bonus){
   it.g.remove();
   if(it.good){s.combo++;const mult=Math.min(3,1+Math.floor(s.combo/8)),pts=(it.k==='gem'?150:50)*mult;s.bonus+=pts;pop(it.x,it.y-36,'+'+pts,it.k==='gem'?K.purple:K.pink,it.k==='gem'?30:0);
-   s.flashA=Math.max(s.flashA,it.k==='gem'?.45:.22);burst(it.x,it.y,it.k==='gem'?22:10,[K.sun,K.pink,K.teal,K.sky,'#fff'],1.3);SFX.coin()}
-  else{s.combo=0;s.bonus=Math.max(0,s.bonus-100);pop(it.x,it.y-36,'OUCH! -100',K.pink);stun();burst(it.x,it.y,14,[INK,K.pink],1.2);SFX.bad();shake()}
+   s.flashA=Math.max(s.flashA,it.k==='gem'?.45:.22);burst(it.x,it.y,it.k==='gem'?22:10,[K.sun,K.pink,K.teal,K.sky,'#fff'],1.3);comboSound(s.combo,true);if(s.combo===8||s.combo===16){levelUp(mult+1);s.flashA=.55;pop(pp.x,FLOOR-222,'FEVER x'+mult+'!','url(#rb)',38)}}
+  else{comboBreak(s.combo);s.combo=0;s.bonus=Math.max(0,s.bonus-100);pop(it.x,it.y-36,'OUCH! -100',K.pink);stun();burst(it.x,it.y,14,[INK,K.pink],1.2);SFX.bad();shake()}
   return}
  if(it.good){s.streak++;s.good++;const mult=Math.min(4,1+Math.floor(s.streak/3)),pts=100*mult;s.score+=pts;s.mood=clamp(s.mood+6,0,100);
-  pop(it.x,it.y-34,'+'+pts,K.teal);SFX.good();if(Math.random()<.3)say(any(YAY),900);hop()}
- else{s.streak=0;s.bad++;s.score=Math.max(0,s.score-75);s.mood=clamp(s.mood-14,0,100);pop(it.x,it.y-34,'OUCH! -75',K.pink);SFX.bad();say(SAY[it.k]);pose('palm',1300);stun();shake()}
+  pop(it.x,it.y-34,'+'+pts,K.teal);comboSound(s.streak);if(s.streak%3===0&&s.streak<=9){levelUp(mult);s.flashA=Math.max(s.flashA,.3);pop(pp.x,FLOOR-222,'COMBO x'+mult+'!','url(#rb)',34);say(mult===4?'Unstoppable!':mult===3?'On fire!':'Combo!',900)}else if(Math.random()<.3)say(any(YAY),900);hop()}
+ else{comboBreak(s.streak);if(s.streak>=3)pop(pp.x,FLOOR-178,'Combo lost',K.purple,22);s.streak=0;s.bad++;s.score=Math.max(0,s.score-75);s.mood=clamp(s.mood-14,0,100);pop(it.x,it.y-34,'OUCH! -75',K.pink);SFX.bad();say(SAY[it.k]);pose('palm',1300);stun();shake()}
  const [tx,ty]=TARGET[it.k];
  s.flies.push({g:it.g,x0:it.x,y0:it.y,x1:tx,y1:ty,t:0,d:.5,r:it.r,done:()=>apply(it)});
  $('#live').textContent=it.good?'Caught a glowing piece':'Ouch, a spiky one: '+SAY[it.k];
@@ -635,7 +650,7 @@ function loop(now){
  if(s.flashA>.01){s.flashA*=Math.exp(-11*dt);flash.setAttribute('opacity',s.flashA.toFixed(3))}else if(s.flashA){s.flashA=0;flash.setAttribute('opacity',0)}
  // hud, sergio, bubble
  $('#tscore').textContent=(s.score+s.bonus).toLocaleString();
- $('#tcombo').textContent=bonus?'':s.streak>=3?'x'+Math.min(4,1+Math.floor(s.streak/3))+' combo':'';
+ $('#tcombo').textContent=bonus?(s.combo>=3?s.combo+' in a row':''):s.streak>=2?(s.streak>=3?'x'+Math.min(4,1+Math.floor(s.streak/3))+' combo, ':'')+s.streak+' in a row':'';
  fever.textContent=bonus&&s.combo>=8?'FEVER x'+Math.min(3,1+Math.floor(s.combo/8)):'';
  $('#mood').setAttribute('width',(146*s.mood/100).toFixed(1));$('#mood').setAttribute('fill',s.mood>=60?K.teal:s.mood>=40?K.sun:K.pink);
  $('#mouth').setAttribute('d',s.mood>=60?'M-6 3q6 6 12 0':s.mood>=40?'M-6 5h12':'M-6 7q6-6 12 0');
