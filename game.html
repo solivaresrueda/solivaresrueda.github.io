@@ -34,7 +34,11 @@ a{color:#fff;text-decoration:none}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"side stage" "more stage";column-gap:clamp(24px,5vw,72px);row-gap:20px;max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,40px);min-height:100svh;align-content:center}
 .side{grid-area:side;align-self:end}
 .by{margin:0 0 10px;font-weight:700;font-size:15px;color:var(--sun)}
-.by a{color:var(--sun);border-bottom:2px solid var(--hot)}
+.by{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.by a{color:var(--sun);border-bottom:2px solid var(--hot)}
+.by a.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:2.5px solid #fff;border-radius:99px;background:#fff;color:var(--ink);font-weight:800;box-shadow:4px 4px 0 var(--hot)}
+.by a.back:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--hot)}
+.by a.back:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.cardback{display:block;margin-top:12px;font-weight:800;font-size:14px;color:var(--ink);width:max-content;border-bottom:3px solid var(--hot)}
 h1{margin:0;font-size:clamp(44px,6.2vw,84px);line-height:.95;font-weight:900;font-stretch:125%;letter-spacing:-.01em}
 .v2{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 12px;border:2.5px solid #fff;border-radius:99px;font-size:clamp(14px,1.6vw,18px);font-stretch:100%;letter-spacing:0;transform:rotate(-6deg)}
 .lede{margin:16px 0 0;font-size:18px;max-width:36ch}
@@ -62,12 +66,12 @@ h1{margin:0;font-size:clamp(44px,6.2vw,84px);line-height:.95;font-weight:900;fon
  .side{align-self:start}
  h1{font-size:clamp(34px,9.5vw,52px)}
  .lede{display:none}
- .by{margin-bottom:4px;font-size:13.5px}
+ .by{margin-bottom:8px;font-size:13.5px;gap:6px 10px}.by a.back{min-height:36px;padding:0 13px;font-size:14px;box-shadow:3px 3px 0 var(--hot)}
 }
 </style>
 <main class="wrap">
  <header class="side">
-  <p class="by">A tiny game by <a href="https://solivaresrueda.github.io">Sergio Olivares-Rueda</a></p>
+  <p class="by"><a class="back" href="https://solivaresrueda.github.io/"><span aria-hidden="true">&larr;</span> Back to portfolio</a><span>A tiny game by <a href="https://solivaresrueda.github.io/">Sergio Olivares-Rueda</a></span></p>
   <h1>Fetch the Font<span class="v2">Version 2</span></h1>
   <p class="rot">Tip: turn your phone upright for a bigger game.</p>
   <p class="lede">Clients keep sending briefs. Help the pup finish each poster before the deadline, keep your combo alive, and climb from Intern to Design Legend.</p>
@@ -413,7 +417,7 @@ h1{margin:0;font-size:clamp(44px,6.2vw,84px);line-height:.95;font-weight:900;fon
   </ul>
   <div class="ward"><span>Pup's hat: <span id="hatName">No hat</span></span><button class="go alt sm" id="bHats">Pick a hat<i class="dot" id="hatDot" hidden></i></button><small id="hatHint"></small></div>
   <div class="sbook"><b>Sticker book <span id="stkN">0 of 12</span></b><div class="sgrid" id="sgrid"></div></div>
-  <button class="go" id="bStart">Play</button><span class="hint">Best <b id="bestS">0</b></span><p class="ios" id="ios" hidden>Sound on? The iPhone silent switch mutes the game.</p>
+  <button class="go" id="bStart">Play</button><span class="hint">Best <b id="bestS">0</b></span><p class="ios" id="ios" hidden>Sound on? The iPhone silent switch mutes the game.</p><a class="cardback" href="https://solivaresrueda.github.io/">&larr; Back to the portfolio</a>
  </div>
 </div>
 <div class="ov" id="ovHats" hidden>
@@ -424,7 +428,7 @@ h1{margin:0;font-size:clamp(44px,6.2vw,84px);line-height:.95;font-weight:900;fon
   <div class="btns"><button class="go" id="hatDone">Done</button><button class="go alt" id="hatOff" aria-pressed="false">No hat</button></div>
  </div>
 </div>
-<div class="ov" id="ovPause" hidden><div class="card"><h2>Paused</h2><p>The pup is waiting on the mat.</p><button class="go" id="bResume">Keep playing</button></div></div>
+<div class="ov" id="ovPause" hidden><div class="card"><h2>Paused</h2><p>The pup is waiting on the mat.</p><div class="btns"><button class="go" id="bResume">Keep playing</button><a href="https://solivaresrueda.github.io/">Back to the portfolio</a></div></div></div>
 <div class="ov" id="ovEnd" hidden>
  <div class="card">
   <p class="why" id="why"></p>
@@ -435,7 +439,7 @@ h1{margin:0;font-size:clamp(44px,6.2vw,84px);line-height:.95;font-weight:900;fon
   <p class="promo" id="promo" hidden></p>
   <div class="earned" id="earned"></div>
   <p class="nudge" id="nudge"></p>
-  <div class="btns"><button class="go" id="bAgain">Play again</button><button class="go alt" id="bHats2">Hats<i class="dot" id="hatDot2" hidden></i></button><button class="go alt" id="bCopy">Copy score</button><a href="https://solivaresrueda.github.io">See the portfolio</a></div>
+  <div class="btns"><button class="go" id="bAgain">Play again</button><button class="go alt" id="bHats2">Hats<i class="dot" id="hatDot2" hidden></i></button><button class="go alt" id="bCopy">Copy score</button><a href="https://solivaresrueda.github.io/">Back to the portfolio</a></div>
  </div>
 </div>
 <p class="sr" id="live" aria-live="polite"></p>
