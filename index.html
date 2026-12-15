@@ -76,7 +76,7 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
 
 <style>
 .band.hero{padding-top:clamp(28px,4.5vw,64px)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,4vw,64px);align-items:center}
 .kick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;font-weight:650;font-size:15px}
 .kick span{padding:5px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff}
 .kick span.live{background:var(--teal);display:flex;gap:8px;align-items:center}
@@ -122,8 +122,8 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
 .covs button img{width:100%;height:100%;object-fit:cover}
 .covs button[aria-pressed=true]{border-color:var(--ink);transform:translateY(-3px)}
 .covs button:focus-visible{outline:3px solid var(--ink)}
-.hero .doodle{margin:0}
-@media(max-width:960px){.hero .doodle{order:-1;max-width:560px}}
+.hero .doodle{margin:0;width:100%;max-width:440px;justify-self:end}
+@media(max-width:960px){.hero .doodle{order:-1;max-width:380px;justify-self:start}}
 .presscheck{background:var(--lav)}
 .pgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:center}
 .presscheck h2{font-size:clamp(38px,5.2vw,66px);font-stretch:125%;font-weight:900;margin:0 0 16px}
@@ -145,7 +145,7 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
    <div class="ctas"><a class="btn pk" href="#magazines">Flip through my magazines</a><a class="btn ik" href="#automation" style="--sh:var(--sun)">Watch the automation run</a></div>
    <p class="reach"><a href="mailto:SergioOlivaresRueda@gmail.com">SergioOlivaresRueda@gmail.com</a><a href="tel:+15613708356">561-370-8356</a></p>
   </div>
-  <figure class="doodle hdood"><img src="img/doodle-desk.svg" width="1010" height="706" fetchpriority="high" decoding="async" alt="Doodle of Sergio typing at his desk while a poster designs itself on his monitor, then cheering when it is approved"></figure>
+  <figure class="doodle hdood"><img src="img/doodle-desk.svg" width="1010" height="624" fetchpriority="high" decoding="async" alt="Doodle of Sergio typing at his desk while a poster designs itself on his monitor, then cheering when it is approved"></figure>
  </div>
 </section>
 <section class="band presscheck" aria-labelledby="ph">
@@ -740,8 +740,7 @@ dialog.lb::backdrop{background:rgba(20,20,20,.9)}
 @media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .doodle{margin:0 0 28px;background:#fff;border:2px solid var(--ink);border-radius:12px;box-shadow:10px 10px 0 var(--ink);overflow:hidden}
 .doodle img{display:block;width:100%;height:auto}
-.contact .doodle{max-width:440px;margin:30px 0 0}
-@media(max-width:860px){.contact .doodle{max-width:none}}
+.contact .doodle{max-width:300px;margin:28px 0 0}
 </style>
 <section class="band about" id="about" aria-labelledby="bh">
  <div class="in">
