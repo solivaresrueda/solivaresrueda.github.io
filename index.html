@@ -47,7 +47,7 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
 <style>
 .top{position:sticky;top:0;z-index:60;background:#fff;border-bottom:2px solid var(--ink)}
 .cmyk{display:flex;height:6px}.cmyk i{flex:1}
-.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:62px;padding:0 max(5vw,16px)}
+.nav{max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;display:flex;align-items:center;gap:14px;min-height:62px;padding:0 max(5vw,16px)}
 .brand{font-weight:900;font-stretch:120%;font-size:19px;white-space:nowrap;display:flex;align-items:center;gap:10px}
 .brand svg{width:22px;height:22px;flex:none}
 .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}.links::-webkit-scrollbar{display:none}
@@ -59,7 +59,8 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
 .btn.sn{background:var(--sun);color:var(--ink)}.btn.sn svg{width:24px;height:24px;flex:none}
 .btn.sn:hover svg{animation:pad .5s ease-in-out}@keyframes pad{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 .nav .btn{min-height:40px;padding:7px 14px;font-size:15px;box-shadow:3px 3px 0 var(--ink);flex:none}
-@media(max-width:900px){.nav{flex-wrap:wrap;gap:0 10px;padding-top:6px}.links{order:3;width:calc(100% + 12px);margin:0 -6px;padding:2px 0 8px;flex-wrap:wrap;overflow:visible;gap:2px}.nav .btn{margin-left:auto}html{scroll-padding-top:150px}}
+@media(min-width:1241px){.links a{padding:10px 8px;gap:6px;font-size:14.5px}}
+@media(max-width:1240px){.nav{flex-wrap:wrap;gap:0 10px;padding-top:6px}.links{order:3;width:calc(100% + 12px);margin:0 -6px;padding:2px 0 8px;flex-wrap:wrap;overflow:visible;gap:2px}.nav .btn{margin-left:auto}html{scroll-padding-top:150px}}
 @media(max-width:520px){.nav{min-height:54px}.brand{font-size:16px;gap:8px}.brand svg{width:18px;height:18px}.nav .btn{min-height:36px;padding:5px 12px;font-size:14px}.links a{padding:6px 9px;font-size:14px;gap:6px}.links a i{width:9px;height:9px}.links a.gm .gstar{width:13px;height:13px}html{scroll-padding-top:132px}}
 @media(max-width:380px){.brand{font-size:14.5px;gap:7px}.nav .btn{padding:5px 10px;font-size:13.5px}.links a{padding:6px 7px;font-size:13.5px;gap:5px}}
 </style>
@@ -70,19 +71,21 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
   <nav class="links" aria-label="Sections">
    <a href="#magazines" style="--c:var(--purple)"><i></i>Magazines</a>
    <a href="#work" style="--c:var(--hot)"><i></i>Ads</a>
+   <a href="#email" style="--c:var(--pink)"><i></i>Emails</a>
    <a href="#figma" style="--c:var(--sun)"><i></i>Figma</a>
    <a href="#automation" style="--c:var(--ink)"><i></i>Automation</a>
    <a href="game.html" class="gm"><svg class="gstar" viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,0.8 8.8,4.9 13.2,5.2 9.8,8.1 10.9,12.5 7,10.1 3.1,12.5 4.2,8.1 0.8,5.2 5.2,4.9" fill="#F7DA32" stroke="#141414" stroke-width="1.4" stroke-linejoin="round"/></svg>Game</a>
    <a href="#about" style="--c:var(--teal)"><i></i>About</a>
    <a href="#contact" style="--c:var(--sky)"><i></i>Contact</a>
   </nav>
-  <a class="btn pk" href="mailto:SergioOlivaresRueda@gmail.com">Email me</a>
+  <a class="btn pk" href="cv/Sergio_Olivares-Rueda_Resume.pdf" target="_blank" rel="noopener">Resume</a>
  </div>
 </header>
 
 <style>
 .band.hero{padding-top:clamp(28px,4.5vw,64px)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);gap:clamp(28px,4vw,64px);align-items:center}
+.playc{margin:14px 0 0}.playc a{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:2px solid var(--ink);border-radius:99px;background:var(--sun);font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none}.playc a:hover{background:#fff}.playc svg{width:24px;height:24px}
 .kick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;font-weight:650;font-size:15px}
 .kick span{padding:5px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff}
 .kick span.live{background:var(--teal);display:flex;gap:8px;align-items:center}
@@ -111,7 +114,8 @@ h1,h2,h3,h4{margin:0;font-weight:850;font-stretch:112%;line-height:1.04;letter-s
    <h1 id="name"><span>Sergio</span><span>Olivares-Rueda</span></h1>
    <p class="lede">I design magazines, ads and emails, then <mark>build the tools</mark> that get them out the door.</p>
    <p class="sub">12+ years in print and digital advertising, plus seven years as Creative Director of two travel magazines. At home in InDesign, Illustrator, Photoshop and Figma, and in the Python and Apps Script that keep production moving.</p>
-   <div class="ctas"><a class="btn pk" href="#magazines">Flip through my magazines</a><a class="btn ik" href="#automation" style="--sh:var(--sun)">Watch the automation run</a><a class="btn sn" href="game.html" style="--sh:var(--hot)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.7 3.4a2.5 2.5 0 0 1-4.4 1L14.6 16H9.4l-2.2 2.4a2.5 2.5 0 0 1-4.4-1L2.1 14A5 5 0 0 1 7 8Z" fill="#fff" stroke="#141414" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 10.5v4M5.5 12.5h4" stroke="#141414" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.2" cy="11.4" r="1.2" fill="#E80185"/><circle cx="18" cy="13.8" r="1.2" fill="#01AE81"/></svg>Bored? Play my game</a></div>
+   <div class="ctas"><a class="btn pk" href="#magazines">Flip through my magazines</a><a class="btn ik" href="#automation" style="--sh:var(--sun)">Watch the automation run</a><a class="btn" href="cv/Sergio_Olivares-Rueda_Resume.pdf" target="_blank" rel="noopener">Download my resume</a></div>
+   <p class="playc"><a href="game.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.7 3.4a2.5 2.5 0 0 1-4.4 1L14.6 16H9.4l-2.2 2.4a2.5 2.5 0 0 1-4.4-1L2.1 14A5 5 0 0 1 7 8Z" fill="#fff" stroke="#141414" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 10.5v4M5.5 12.5h4" stroke="#141414" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.2" cy="11.4" r="1.2" fill="#E80185"/><circle cx="18" cy="13.8" r="1.2" fill="#01AE81"/></svg>Got a minute? Play my game</a></p>
    <p class="reach"><a href="mailto:SergioOlivaresRueda@gmail.com">SergioOlivaresRueda@gmail.com</a><a href="tel:+15613708356">561-370-8356</a></p>
   </div>
   <figure class="doodle hdood"><img src="img/doodle-desk.svg" width="1010" height="624" fetchpriority="high" decoding="async" alt="Doodle of Sergio typing at his desk while his pup sploots beside him and a poster designs itself on his monitor, then both cheering when it is approved"></figure>
@@ -254,6 +258,39 @@ dialog.lb::backdrop{background:rgba(20,20,20,.9)}
   <p class="mtip" id="mtip">Drag the proofs around the desk and tap one to see it full size. Switch on Tidy up to line them up in rows.</p>
   <div class="wall" id="wall"></div>
   <div class="wmore" hidden><button class="btn" id="wmore">Show all</button></div>
+ </div>
+</section>
+<style>
+.mail{background:var(--lav);--sh:var(--ink)}
+.mail .shead p{max-width:62ch}
+.mstats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(22px,3vw,34px);padding:0;list-style:none}
+.mstats li{padding:8px 14px;border:2.5px solid var(--ink);border-radius:99px;background:#fff;font-weight:700;font-size:15px}
+.mstats b{font-weight:900;color:var(--pink)}
+.erow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(200px,70vw),1fr);gap:clamp(14px,2vw,22px);overflow-x:auto;padding:4px 10px 18px 4px;scroll-snap-type:x mandatory}
+.ecard{margin:0;scroll-snap-align:start}
+.eframe{display:block;position:relative;height:clamp(380px,44vw,540px);overflow:hidden;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:8px 8px 0 var(--sh,var(--ink))}
+.eframe img{display:block;width:100%;height:auto;transform:translateY(0);transition:transform 7s ease-in-out}
+.eframe:hover img,.eframe:focus-visible img{transform:translateY(calc(-100% + clamp(380px,44vw,540px) - 6px))}
+.eframe:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+.eframe .etag{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:12.5px;pointer-events:none}
+.ecard figcaption{margin-top:14px;font-weight:700;line-height:1.35}
+.ecard figcaption span{display:block;font-weight:500;font-size:14.5px;color:#4A4458}
+.enote{margin:clamp(18px,2.5vw,28px) 0 0;max-width:70ch;font-size:16px}
+@media (hover:none){.eframe{overflow-y:auto;-webkit-overflow-scrolling:touch}.eframe:hover img{transform:none}.eframe .etag{display:none}}
+@media (prefers-reduced-motion:reduce){.eframe img{transition:none}.eframe:hover img{transform:none}.eframe{overflow-y:auto}}
+</style>
+<section class="band mail" id="email" aria-labelledby="eh">
+ <div class="in">
+  <div class="shead"><h2 id="eh">Dealer emails, coded by hand</h2><p>Monthly sales emails for car dealerships. I design the banners in InDesign, then hand-code the 750px HTML, link every image with campaign tracking and place each offer's legal disclaimer word for word.</p></div>
+  <ul class="mstats"><li><b>100+</b> dealer email campaigns</li><li><b>30+</b> automotive accounts</li><li><b>6</b> campaigns shipped in one day with my Python email builder</li></ul>
+  <div class="erow" role="list">
+   <figure class="ecard" role="listitem"><a class="eframe" href="eb/hyundai-nov.webp" target="_blank" rel="noopener"><img src="eb/hyundai-nov.webp" width="600" height="1903" loading="lazy" alt="Pearson Hyundai Black Friday email: five offer banners on a fall road, a trade-in banner, warranty, chat and dealer footer with disclaimers"><span class="etag">Hover to scroll</span></a><figcaption>Pearson Hyundai<span>Black Friday sales event, Nov 2026</span></figcaption></figure>
+   <figure class="ecard" role="listitem"><a class="eframe" href="eb/hyundai-oct.webp" target="_blank" rel="noopener"><img src="eb/hyundai-oct.webp" width="600" height="1711" loading="lazy" alt="Pearson Hyundai Halloween email: 'A Spooktacular Time to Get a New Ride' header and four numbered offer banners"><span class="etag">Hover to scroll</span></a><figcaption>Pearson Hyundai<span>Halloween offers, Oct 2026</span></figcaption></figure>
+   <figure class="ecard" role="listitem"><a class="eframe" href="eb/hyundai-used.webp" target="_blank" rel="noopener"><img src="eb/hyundai-used.webp" width="600" height="1802" loading="lazy" alt="Pearson Hyundai used car email: a grid of pre-owned vehicles with prices and a vehicles under 20K banner"><span class="etag">Hover to scroll</span></a><figcaption>Pearson Hyundai<span>Used car specials, Oct 2026</span></figcaption></figure>
+   <figure class="ecard" role="listitem"><a class="eframe" href="eb/hyundai-aug.webp" target="_blank" rel="noopener"><img src="eb/hyundai-aug.webp" width="600" height="1735" loading="lazy" alt="Pearson Hyundai back to school email with APR and cash offer banners"><span class="etag">Hover to scroll</span></a><figcaption>Pearson Hyundai<span>Back to school offers, Aug 2026</span></figcaption></figure>
+   <figure class="ecard" role="listitem"><a class="eframe" href="eb/ram-delrio.webp" target="_blank" rel="noopener"><img src="eb/ram-delrio.webp" width="600" height="2349" loading="lazy" alt="Ram Country Del Rio email: 0% APR header and a column of Ram truck offers on dark banners"><span class="etag">Hover to scroll</span></a><figcaption>Ram Country Del Rio<span>Ram truck offers, Sep 2025</span></figcaption></figure>
+  </div>
+  <p class="enote">Each one is a hand-built table layout, so it renders the same in every inbox the dealer's customers use. Tap one to open it full size.</p>
  </div>
 </section>
 <dialog class="lb" id="lb" aria-label="Ad, full size"><div class="lbin"><button class="lbx" id="lbx" aria-label="Close">&times;</button><figure id="lbf"><img id="lbi" alt=""></figure><div class="lbbar"><button class="rb" id="lbp" aria-label="Previous ad">&larr;</button><span id="lbc"></span><button class="rb" id="lbn" aria-label="Next ad">&rarr;</button></div></div></dialog>
@@ -531,7 +568,7 @@ dialog.lb::backdrop{background:rgba(20,20,20,.9)}
 @keyframes rowin{from{background:#fff;opacity:0}}
 .pill2{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;background:#CFE2F3}
 .em{max-width:440px;margin:0 auto;border:1.5px solid #D5D5D5;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#333;position:relative}
-.em .eh svg{width:100%;height:auto;display:block}
+.em .eh img{width:100%;height:auto;display:block}
 .ead{display:grid;grid-template-columns:42% minmax(0,1fr);gap:14px;padding:16px;position:relative}
 .ead+.ead{border-top:1px solid #E6E6E6}
 .eph{aspect-ratio:5/4;position:relative;overflow:hidden}.eph svg{width:100%;height:100%;display:block}
@@ -572,13 +609,31 @@ dialog.lb::backdrop{background:rgba(20,20,20,.9)}
 @media(max-width:700px){.line{gap:4px;margin-bottom:10px}.line::before{left:8%;right:8%;top:28px}.st{padding:8px 0 4px;gap:7px}.st .ic{width:44px;height:44px;border-width:2.5px}.st .ic svg{width:21px;height:21px}.st b{font-size:12.5px}.st small{display:none}
  .ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.ctl .btn{padding:10px 12px;font-size:15.5px}#brk{grid-column:1/-1}.ctl .sample{grid-column:1/-1}
  .sv{font-size:12px}.sv table{min-width:0}.sv th,.sv td{padding:6px;white-space:normal;vertical-align:top}.pill2{font-size:11px;padding:2px 6px}.mon{padding:14px}.mv h4{font-size:19px}.mv .why{font-size:14.5px}}
-.oh{font-size:clamp(30px,3.6vw,46px);font-stretch:125%;margin-bottom:14px}
+/* year */
+.year{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(22px,4vw,56px);align-items:center;margin-top:clamp(64px,8vw,112px)}
+.year h3,.oh{font-size:clamp(30px,3.6vw,46px);font-stretch:125%;margin-bottom:14px}
+.vtg{display:inline-flex;border:2px solid #fff;border-radius:99px;overflow:hidden;margin:6px 12px 10px 0;vertical-align:middle}
+.vtg button{all:unset;cursor:pointer;padding:8px 16px;font-weight:700;font-size:15px}.vtg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.vtg button:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.auto .tg{background:transparent;border-color:#fff;color:#fff}.auto .tg[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.yshow{margin:0}
+.yfr{position:relative;aspect-ratio:1200/560;border:2px solid #fff;border-radius:6px;overflow:hidden;background:#222;box-shadow:12px 12px 0 var(--sky)}
+.yfr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yfr img.in{animation:wipe .65s cubic-bezier(.6,0,.2,1)}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.ycap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-top:16px;font-weight:700}
+.ycap span{padding:3px 10px;border:2px solid #fff;border-radius:99px;font-size:14px}
+.ystrip{grid-column:1/-1;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:8px}
+.ym{all:unset;cursor:pointer;display:grid;gap:6px;font-size:12.5px;font-weight:700;text-align:center}
+.ym img{width:100%;height:auto;aspect-ratio:1200/560;object-fit:cover;border:2px solid transparent;border-radius:3px;opacity:.55;transition:opacity .2s,transform .2s}
+.ym[aria-current=true] img{border-color:var(--sun);opacity:1;transform:translateY(-3px)}.ym:hover img{opacity:1}
+.ym:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .others{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .oc{border:2px solid #fff;border-radius:10px;padding:20px;background:var(--c);color:var(--ink);transition:transform .2s}
 .oc:hover{transform:translateY(-4px) rotate(-.6deg)}
 .oc h4{font-size:20px;margin:14px 0 8px}.oc p{margin:0;font-size:15.5px;font-weight:500}.oc svg{width:36px;height:36px}
 .ow{margin-top:clamp(64px,8vw,104px)}
-@media(max-width:960px){.others{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.year{grid-template-columns:minmax(0,1fr)}.ystrip{grid-template-columns:repeat(7,minmax(0,1fr))}.others{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.others{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band auto" id="automation" aria-labelledby="ah">
@@ -591,6 +646,16 @@ dialog.lb::backdrop{background:rgba(20,20,20,.9)}
     <div class="term"><div class="tbar"><i></i><i></i><i></i>Sample run</div><pre id="tlog"></pre></div>
    </div>
    <div class="ctl"><button class="btn" id="run">Run the line</button><button class="btn" id="stepb">Next step</button><button class="btn" id="brk">Break something</button><span class="sample">Sample client, contacts and data</span></div>
+  </div>
+  <div class="year">
+   <div>
+    <h3>One header system, a whole year</h3>
+    <p>I designed the 2027 Inbox Advantage headers: two versions every month plus a spring special, built from six layouts so each month feels new but the brand never wobbles. A script drops each pair into that month's email templates.</p>
+    <div class="vtg" role="group" aria-label="Header version"><button id="v1" aria-pressed="true">Version 1</button><button id="v2" aria-pressed="false">Version 2</button></div>
+    <button class="tg" id="yplay" aria-pressed="false">Play the year</button>
+   </div>
+   <figure class="yshow"><div class="yfr"><img id="yimg" src="ia/ia2027_01_v1.webp" alt="January 2027 Inbox Advantage email header"></div><figcaption class="ycap"><b id="ymo">January</b><span id="ylay">Layout: polaroid stack</span></figcaption></figure>
+   <div class="ystrip" id="ystrip" role="group" aria-label="Pick a month"></div>
   </div>
   <div class="ow">
    <h3 class="oh">More things I've automated</h3>
@@ -1254,9 +1319,8 @@ try{
  let fault=null,fi=0,st=-1,token=0,running=false;
  const F=()=>FAULTS.find(f=>f[0]===fault);
  const ROOF='<svg viewBox="0 0 200 160" aria-hidden="true"><rect width="200" height="160" fill="#8FD3F0"/><circle cx="158" cy="36" r="17" fill="#FFD54A"/><path d="M0 130Q60 110 120 125T200 118V160H0z" fill="#79C06B"/><rect x="58" y="76" width="84" height="56" fill="#F4E7D2"/><path d="M44 80 100 38 156 80" fill="#B5473A" stroke="#7E2E25" stroke-width="6" stroke-linejoin="round"/><rect x="92" y="100" width="17" height="32" fill="#8A5A3B"/><rect x="67" y="88" width="17" height="15" fill="#7BB7DA"/><rect x="117" y="88" width="17" height="15" fill="#7BB7DA"/></svg>';
- const HDR=m=>`<svg viewBox="0 0 440 130" role="img" aria-label="${m} email header, sample"><rect width="440" height="130" fill="${m==='January'?'#1E3A61':'#7A1F3D'}"/><circle cx="396" cy="22" r="46" fill="#fff" fill-opacity=".1"/><circle cx="34" cy="122" r="54" fill="#fff" fill-opacity=".1"/><text x="220" y="66" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" fill="#fff">${m}</text><text x="220" y="94" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#fff">SAMPLE HEADER</text></svg>`;
  const email=(cls='')=>`<div class="em ${cls}">
-  <div class="eh${fault==='hdr'?' flag':''}">${HDR(fault==='hdr'?'December':'January')}</div>
+  <div class="eh${fault==='hdr'?' flag':''}"><img src="ia/${fault==='hdr'?'ia2027_12_v2':'ia2027_01_v1'}.webp" alt="${fault==='hdr'?'December':'January'} email header" width="900" height="420"></div>
   <div class="ead" id="ad1"><div class="eph${fault==='img'?' flag':''}">${ROOF}</div><div><b class="lg">SUNSHINE ROOFING CO.</b><h5>Roof leaks? Fixed right the first time.</h5><p>Family-owned roofers for Orlando homes. Free inspections and honest quotes.</p><span class="tel">(407) 555-0142</span><br><span class="cta${fault==='u'?' u flag':''}${fault==='cta'||fault==='utm'?' flag':''}">${fault==='cta'?'Learn more':'Book a free roof check'} &rsaquo;</span></div></div>
   <div class="ead ghost" aria-hidden="true"><div class="eph"></div><div><div class="gl" style="width:45%"></div><div class="gl" style="height:16px"></div><div class="gl"></div><div class="gl" style="width:70%"></div></div></div></div>`;
  const V=[
@@ -1319,6 +1383,28 @@ try{
  line.addEventListener('click',e=>{const b=e.target.closest('.st');if(b){halt();token++;show(+b.dataset.i)}});
  tlog.textContent='$ waiting for orders\n';mon.innerHTML=V[0]();st=0;mark();
  let auto=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!auto){auto=true;if(!RM)setTimeout(()=>{if(!running&&st===0)runAll()},500)}},{threshold:.45}).observe(pipe);
+}catch(err){console.error(err)}
+
+/* a year of headers */
+try{
+ const MO=['January','February','March','April','May','June','July','August','September','October','November','December','Spring special'];
+ const KEY=['01','02','03','04','05','06','07','08','09','10','11','12','sp'];
+ const LAY={A:'polaroid stack',B:'split panel',C:'photo card',D:'notepad',E:'twin polaroids',F:'polaroids and band'};
+ const MAP=['AB','CE','BA','ED','AB','DE','BC','AE','DF','CE','AB','CD','FC'];
+ const strip=$('#ystrip'),yimg=$('#yimg'),ymo=$('#ymo'),ylay=$('#ylay'),v1=$('#v1'),v2=$('#v2'),yplay=$('#yplay');
+ let m=0,v=0,timer=0,vis=false;
+ strip.innerHTML=KEY.map((k,i)=>`<button class="ym" data-i="${i}" aria-current="${i===0}" aria-label="${MO[i]}"><img src="ia/ia2027_${k}_v1.webp" alt="" loading="lazy" width="900" height="420"><span>${i<12?MO[i].slice(0,3):'Spring'}</span></button>`).join('');
+ const ms=[...strip.children];
+ function show(i,ver=v){m=i;v=ver;ms.forEach((b,j)=>{b.setAttribute('aria-current',j===m);b.querySelector('img').src=`ia/ia2027_${KEY[j]}_v${v+1}.webp`});
+  yimg.src=`ia/ia2027_${KEY[m]}_v${v+1}.webp`;yimg.alt=`${MO[m]} 2027 email header, version ${v+1}`;
+  if(!RM){yimg.classList.remove('in');void yimg.offsetWidth;yimg.classList.add('in')}
+  ymo.textContent=MO[m];ylay.textContent='Layout: '+LAY[MAP[m][v]];v1.setAttribute('aria-pressed',v===0);v2.setAttribute('aria-pressed',v===1)}
+ strip.addEventListener('click',e=>{const b=e.target.closest('.ym');if(b){stop();show(+b.dataset.i)}});
+ v1.onclick=()=>show(m,0);v2.onclick=()=>show(m,1);
+ function stop(){clearInterval(timer);timer=0;yplay.setAttribute('aria-pressed',false);yplay.textContent='Play the year'}
+ yplay.onclick=()=>{if(timer){stop();return}yplay.setAttribute('aria-pressed',true);yplay.textContent='Pause';if(m===12)show(0);
+  timer=setInterval(()=>{if(!vis||document.hidden)return;if(m>=12){stop();return}show(m+1)},1500)};
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.2}).observe(yimg);
 }catch(err){console.error(err)}
 
 /* about: job timeline, number cards; contact: copy email and the reply card */
