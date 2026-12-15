@@ -805,7 +805,7 @@ const ISSUES=[
  {id:'cl-fall-2020',brand:'Caribbean Living',season:'Fall 2020',n:68,vol:'Volume 13, Issue 1',role:'Creative Direction',toc:[['Book reviews',7],['Elope',14],['Tribe travel',17],['Qué Rico, Puerto Rico',22],['Rosé all the way',28],['Belmond Maroma',34],['Viceroy Riviera Maya',44],['GoldenEye',52],['Doing it for the gram',62]]},
  {id:'sr-winter-2021',brand:'Swanky Retreats',season:'Winter 2021',n:34,vol:'Volume 6, Issue 4',role:'Creative Director',toc:[['Swellegant Stays',7],['A letter from Bukhara',14],['Swanky Sips',18],['Suite Dreams',25],['Detox Retox',29]]},
  {id:'cl-spring-2022',brand:'Caribbean Living',season:'Spring 2022',n:46,vol:'Volume 15, Issue 1',role:'Creative Direction',toc:[['New and Noteworthy',7],['PJ + Villa',18],['Leave Them on Red',24],['Budget friendly Curaçao',32],['Artfully Nevis',36]]},
- {id:'sr-fall-2024',brand:'Swanky Retreats',season:'Fall 2024',n:42,vol:'Volume 9, Issue 3',role:'Creative Director',toc:[['Swellegant Stays',5],['Letters From',13],['World of Wellness',16],['Gastronomic Gallivants',24],['Escape to Elegance',30],['Our Top Picks',36]]}
+ {id:'sr-fall-2024',brand:'Swanky Retreats',season:'Fall 2024',n:42,open:14,vol:'Volume 9, Issue 3',role:'Creative Director',toc:[['Swellegant Stays',5],['Letters From',13],['World of Wellness',16],['Gastronomic Gallivants',24],['Escape to Elegance',30],['Our Top Picks',36]]}
 ];
 
 /* nav: light up the section you're in */
@@ -907,6 +907,7 @@ try{
  const R=k=>k<0?0:single?(k<N?k+1:0):(2*k+1<=N?2*k+1:0);
  const off=k=>single?0:(!L(k)&&R(k)?-pw/2:(L(k)&&!R(k)?pw/2:0));
  const viewOf=p=>single?p-1:Math.floor(p/2);
+ const nextOf=k=>k===0&&iss&&iss.open?viewOf(iss.open):k+1;
  const X0=ox=>single?(W-pw)/2:W/2+ox;
 
  function img(p){
@@ -999,6 +1000,7 @@ try{
   const items=[...film.children];items.forEach((b,i)=>b.setAttribute('aria-current',i===cur));
   const fi=items[cur];if(fi){const fr=film.getBoundingClientRect(),ir=fi.getBoundingClientRect();film.scrollTo({left:film.scrollLeft+ir.left-fr.left-fr.width/2+ir.width/2,behavior:RM?'auto':'smooth'})}
   for(let k=cur-1;k<=cur+2;k++){img(L(k));img(R(k))}
+  if(cur===0&&iss.open){const v=viewOf(iss.open);img(L(v));img(R(v))}
   draw()}
  function buildFilm(){
   const n=nViews(),cell=p=>{const i=p-1;return`<span class="ft" style="background-image:url(mags/${iss.id}/thumbs.webp);background-position:${-(i%10)*38}px ${-Math.floor(i/10)*50.16}px"></span>`};
@@ -1024,7 +1026,7 @@ try{
   if(!T||!T.peel){peelRaf=0;return}const tg=peelTo||T.rest;T.P=constrain({x:lerp(T.P.x,tg.x,.2),y:lerp(T.P.y,tg.y,.2)},T.C);draw();
   if(!peelTo&&Math.hypot(T.P.x-T.rest.x,T.P.y-T.rest.y)<.7){T=null;draw();peelRaf=0;return}peelRaf=requestAnimationFrame(peelLoop)}
  function peel(fwd,C,to){
-  if(!T){if(fwd){if(cur>=nViews()-1)return;T=mk(cur,cur+1,C);T.rest={...C}}else{if(cur<=0||single)return;T=mk(cur-1,cur,C);T.rest=full(C);T.P={...T.rest}}T.peel=true}
+  if(!T){if(fwd){if(cur>=nViews()-1)return;T=mk(cur,nextOf(cur),C);T.rest={...C}}else{if(cur<=0||single)return;T=mk(cur-1,cur,C);T.rest=full(C);T.P={...T.rest}}T.peel=true}
   peelTo=to;if(!peelRaf)peelRaf=requestAnimationFrame(peelLoop)}
  cv.addEventListener('pointerdown',e=>{
   if(!iss||e.button>0||anim)return;
@@ -1034,7 +1036,7 @@ try{
   const fwd=!left;if(fwd?cur>=nViews()-1:cur<=0)return;
   const C={x:pw,y:p.y<ph/2?0:ph};
   if(T&&T.peel&&(T.C.y===C.y)&&((T.rest.x>0)===fwd)){cancelAnimationFrame(peelRaf);peelRaf=0;peelTo=null;T.peel=false}
-  else{stopPeel();T=fwd?mk(cur,cur+1,C):mk(cur-1,cur,C);T.P=fwd?{...C}:full(C)}
+  else{stopPeel();T=fwd?mk(cur,nextOf(cur),C):mk(cur-1,cur,C);T.P=fwd?{...C}:full(C)}
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,P0:{...T.P},fwd,moved:false,lx:e.clientX,lt:performance.now(),vx:0};
   cv.setPointerCapture(e.pointerId);cv.classList.add('grab')});
  cv.addEventListener('pointermove',e=>{
@@ -1054,7 +1056,7 @@ try{
  cv.addEventListener('pointerleave',()=>{if(T&&T.peel)peelTo=null;if(loupeOn)hideLoupe()});
  const endDrag=(e,cancel)=>{
   if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;cv.classList.remove('grab');
-  if(!d.moved&&!cancel){T=null;interacted();go(d.fwd?cur+1:cur-1);return}
+  if(!d.moved&&!cancel){T=null;interacted();go(d.fwd?nextOf(cur):cur-1);return}
   const vx=d.vx,C=T.C,dist=Math.hypot(T.P.x-C.x,T.P.y-C.y),k=dist/(2*pw);
   if(d.fwd){const done=!cancel&&((T.P.x<0&&vx<.5)||vx<-.35);if(done)swish();
    animateTo(done?full(C):C,done?260+320*(1-k):200+260*k,()=>{if(done)cur=T.to;T=null;after()})}
@@ -1097,13 +1099,13 @@ try{
   setMax(true)};
  document.addEventListener('fullscreenchange',()=>{bFull.textContent=document.fullscreenElement===reader?'Exit full screen':'Full screen';lastW=0;setTimeout(layout,80)});
 
- prevB.onclick=()=>go(cur-1);nextB.onclick=()=>go(cur+1);
+ prevB.onclick=()=>go(cur-1);nextB.onclick=()=>go(nextOf(cur));
  toc.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(viewOf(+b.dataset.p))});
  document.addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('input,textarea,select,dialog'))return;
   if(e.key==='Escape'&&reader.classList.contains('max')){setMax(false);return}
   if(!inView&&!reader.contains(document.activeElement))return;
-  if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  if(e.key==='ArrowRight'){e.preventDefault();go(nextOf(cur))}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 
  /* the rack */
  rack.innerHTML=ISSUES.map((s,i)=>`<button class="mag" aria-pressed="false" aria-label="${esc(s.brand)}, ${esc(s.season)}, ${s.n} pages"><span class="cov"><img src="mags/${s.id}/01.webp" alt="" width="1000" height="1324" loading="lazy"></span><span class="tag">${esc(s.season)}<small>${s.n} pages</small></span><span class="now">Now reading</span></button>`).join('');
