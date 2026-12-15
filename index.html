@@ -263,27 +263,6 @@ dialog.lb::backdrop{background:rgba(20,20,20,.9)}
 .lbx{position:absolute;top:10px;right:12px;z-index:2}
 .lbbar .rb,.lbx{all:unset;cursor:pointer;display:grid;place-items:center;width:46px;height:46px;border:2px solid #fff;border-radius:50%;font-size:20px;font-weight:800;color:#fff}
 .lbbar .rb:hover,.lbx:hover{background:#fff;color:var(--ink)}
-/* anatomy */
-.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(40px,5vw,64px);padding-top:clamp(32px,4vw,48px);border-top:2px solid var(--ink)}
-.anat h3{font-size:clamp(28px,3vw,40px);font-stretch:125%;margin-bottom:14px}
-.alist{list-style:none;padding:0;margin:14px 0;display:grid;gap:2px}
-.alist button{all:unset;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:5px 10px;border-radius:8px;width:100%;box-sizing:border-box}
-.alist button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);font-size:14px;font-weight:800}
-.alist button span{font-weight:650;line-height:1.35;padding-top:4px}
-.alist button span small{display:none;font-weight:500;font-size:16px;margin-top:6px}
-.alist button[aria-current=true]{background:var(--lav)}
-.alist button[aria-current=true] b{background:var(--hot);color:#fff}
-.alist button[aria-current=true] small{display:block}
-.alist button:focus-visible{outline:3px solid var(--ink)}
-.anav{display:flex;gap:12px}
-.aimg{position:relative;max-width:400px;justify-self:center;width:100%}
-.aimg img{width:100%;height:auto;border:2px solid var(--ink);border-radius:4px;box-shadow:10px 10px 0 var(--sun)}
-.spot{all:unset;cursor:pointer;position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--ink);font-weight:850;font-size:15px;border:2.5px solid var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .2s,background .2s}
-.spot:hover{transform:scale(1.15)}.spot[aria-current=true]{background:var(--hot);color:#fff;transform:scale(1.25)}
-.spot[aria-current=true]::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--hot);animation:ring 1.4s infinite}
-@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(1.4);opacity:0}}
-.spot:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-@media(max-width:860px){.anat{grid-template-columns:minmax(0,1fr)}.aimg{order:-1;max-width:300px}}
 @media(max-width:700px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100% + 32px);margin:0 -16px;padding:2px 16px 8px}.filters::-webkit-scrollbar{display:none}.filters button{flex:none}}
 </style>
 <section class="band work" id="work" aria-labelledby="wh">
@@ -296,15 +275,6 @@ dialog.lb::backdrop{background:rgba(20,20,20,.9)}
   <p class="mtip" id="mtip">Drag the proofs around the desk and tap one to see it full size. Tidy up lines them up in rows.</p>
   <div class="wall" id="wall"></div>
   <div class="wmore" hidden><button class="btn" id="wmore">Show all</button></div>
-  <div class="anat">
-   <div>
-    <h3>Anatomy of an ad</h3>
-    <p>A print ad for a pet waste removal company. Tap a number to see why each piece sits where it does.</p>
-    <ol class="alist" id="alist"></ol>
-    <div class="anav"><button class="btn" id="aPrev">Previous</button><button class="btn pk" id="aNext">Next</button></div>
-   </div>
-   <div class="aimg" id="aimg"><img src="img/local-2.jpg" alt="Print ad for Coastal Pooper Scooper with a headline, three benefits, a dog photo, a QR code and a large phone number" width="944" height="1293"></div>
-  </div>
  </div>
 </section>
 <dialog class="lb" id="lb" aria-label="Ad, full size"><div class="lbin"><button class="lbx" id="lbx" aria-label="Close">&times;</button><figure id="lbf"><img id="lbi" alt=""></figure><div class="lbbar"><button class="rb" id="lbp" aria-label="Previous ad">&larr;</button><span id="lbc"></span><button class="rb" id="lbn" aria-label="Next ad">&rarr;</button></div></div></dialog>
@@ -738,11 +708,16 @@ dialog.lb::backdrop{background:rgba(20,20,20,.9)}
 .foot .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-weight:650;font-size:15px}
 .foot a{background:#fff;color:var(--ink);padding:6px 12px;border-radius:99px;font-weight:800}
 @media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.doodle{margin:0 0 28px;background:#fff;border:2px solid var(--ink);border-radius:12px;box-shadow:10px 10px 0 var(--ink);overflow:hidden}
+.doodle img{display:block;width:100%;height:auto}
+.contact .doodle{max-width:440px;margin:30px 0 0}
+@media(max-width:860px){.contact .doodle{max-width:none}}
 </style>
 <section class="band about" id="about" aria-labelledby="bh">
  <div class="in">
   <div class="agrid">
    <div class="bio">
+    <figure class="doodle"><img src="img/doodle-desk.svg" width="1010" height="706" loading="lazy" decoding="async" alt="Doodle of Sergio typing at his desk while a poster designs itself on his monitor, then cheering when it is approved"></figure>
     <h2 id="bh">Hi, I'm Sergio.</h2>
     <p>I've spent 12+ years turning a client's copy, logo and a few photos into ads people act on, and art directing two travel magazines from cover to back page.</p>
     <p>Lately I build the tools behind the work too: scripts that check every link, slice the proofs and draft the client emails, so the team spends its time on design instead of copy and paste. I live in Orlando and work fully remote.</p>
@@ -774,6 +749,7 @@ dialog.lb::backdrop{background:rgba(20,20,20,.9)}
    <p class="lead">Hiring for production design, email, creative ops or ad design? I'd love to hear about the role.</p>
    <div class="mrow"><a href="mailto:SergioOlivaresRueda@gmail.com" id="mail">SergioOlivaresRueda@gmail.com</a><button class="btn" id="copyM">Copy email</button></div>
    <p class="phl"><a href="tel:+15613708356">561-370-8356</a><span>Orlando, FL</span><span>Fully remote, US</span></p>
+   <figure class="doodle"><img src="img/doodle-sleep.svg" width="680" height="680" loading="lazy" decoding="async" alt="Doodle of Sergio asleep at his desk in a sleep mask until an email dings, then he wakes up and reads it"></figure>
   </div>
   <form class="reply" id="reply">
    <div class="stamp" id="stamp" aria-hidden="true">APPROVED</div>
@@ -1127,7 +1103,7 @@ try{
  open(3,false);
 }catch(err){console.error(err)}
 
-/* ads wall: filters, lightbox, messy desk, anatomy of an ad */
+/* ads wall: filters, lightbox, messy desk */
 try{
  const CATS=[
   {k:'local',t:'Local print',c:'var(--pink)',tc:'#fff'},
@@ -1254,24 +1230,6 @@ try{
   t.style.transform=`translate(${t.dataset.x}px,${t.dataset.y}px) rotate(${t.dataset.r}deg)`;dr=null};
  wall.addEventListener('pointerup',up);wall.addEventListener('pointercancel',up);
  wall.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;if(messy&&performance.now()-dragEnd<200)return;openLb(+t.dataset.i)});
-
- /* anatomy of an ad */
- const SP=[
-  [36,7,'Logo in a clean circle','A white circle lifts the logo off the busy pattern, so the brand reads first.'],
-  [94,10,'A headline that rhymes','Dog\'s Poop. We Scoop. Four words that say the whole service and stick in your head.'],
-  [94,37,'Answers before questions','No contract, waste hauled away, deodorizer: the three things owners ask about first.'],
-  [6,47,'Who it\'s for','Homes, businesses and HOAs all find themselves in one line.'],
-  [64,63,'A friendly face','The dog breaks out of the blue panel and leads the eye down toward the phone number.'],
-  [28,74,'QR code for phone people','A branded code for anyone who would rather book from their phone.'],
-  [71,72,'Proof of trust','The trade association seal says this is a professional outfit.'],
-  [14,95,'The number you can read across a room','Biggest type on the page, white on a dark bar, nothing competing with it.']];
- const al=$('#alist'),ai=$('#aimg');let ac=0;
- al.innerHTML=SP.map((s,i)=>`<li><button data-i="${i}" aria-current="${i===0}"><b>${i+1}</b><span>${s[2]}<small>${s[3]}</small></span></button></li>`).join('');
- ai.insertAdjacentHTML('beforeend',SP.map((s,i)=>`<button class="spot" data-i="${i}" style="left:${s[0]}%;top:${s[1]}%" aria-current="${i===0}" aria-label="${i+1}. ${esc(s[2])}">${i+1}</button>`).join(''));
- const setA=i=>{ac=(i+SP.length)%SP.length;$$('#alist button,.spot').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===ac))};
- al.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setA(+b.dataset.i)});
- ai.addEventListener('click',e=>{const b=e.target.closest('.spot');if(b)setA(+b.dataset.i)});
- $('#aPrev').onclick=()=>setA(ac-1);$('#aNext').onclick=()=>setA(ac+1);
 }catch(err){console.error(err)}
 
 /* a working slice of Figma: pan, zoom, layers, inspect, prototype noodles and a present mode */
