@@ -348,7 +348,7 @@ h1{margin:0;font-size:clamp(44px,6.2vw,84px);line-height:.95;font-weight:900;fon
 <g id="fx"></g>
 <text id="fever" x="300" y="108" text-anchor="middle" class="fev"></text>
 <g id="banner" display="none" transform="translate(300 520)"><text id="bantxt" text-anchor="middle" class="ban">BONUS ROUND</text></g>
-<g id="mega" display="none" transform="translate(300 540)" pointer-events="none"><g class="mg"><g class="burst"><polygon id="burstP" fill="#F7DA32" stroke="#141414" stroke-width="5" stroke-linejoin="round"/></g><text id="megaN" y="40" text-anchor="middle" class="megaN">5X</text><text id="megaW" y="100" text-anchor="middle" class="megaW">Combo!</text></g></g>
+<g id="mega" display="none" transform="translate(300 214) scale(.6)" pointer-events="none"><g class="mg"><g class="burst"><polygon id="burstP" fill="#F7DA32" stroke="#141414" stroke-width="5" stroke-linejoin="round"/></g><text id="megaN" y="40" text-anchor="middle" class="megaN">5X</text><text id="megaW" y="100" text-anchor="middle" class="megaW">Combo!</text></g></g>
 <g id="note" display="none" transform="translate(300 600)"><g>
  <rect x="-132" y="-96" width="264" height="192" rx="4" fill="#E80185" transform="translate(6 5) rotate(-4)"/>
  <g transform="rotate(-4)"><rect x="-132" y="-96" width="264" height="192" rx="4" fill="#F7DA32" stroke="#141414" stroke-width="3"/>
@@ -549,11 +549,9 @@ function megaMoment(m){
  $('#megaN').textContent=m+'X';$('#megaW').textContent=w;$('#burstP').setAttribute('fill',col);
  megaG.setAttribute('display','inline');megaG.classList.remove('in');void megaG.getBoundingClientRect();megaG.classList.add('in');
  clearTimeout(megaT);megaT=setTimeout(()=>megaG.setAttribute('display','none'),1500);
- flashIt(Math.min(.85,.5+.1*t),t%2?'#fff':col);burst(300,540,Math.min(90,26+16*t),[K.sun,K.pink,K.teal,K.sky,K.purple,'#fff'],1.9);
- fanfare(t);pose('cheer',1300);say(w,1300);pop(st.pup.x,FLOOR-160,'WOOF!',K.purple);st.pup.hop=.2;
- if(!RM)box.animate([{transform:'scale(1)'},{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:300});buzz([30,40,80]);
+ fanfare(t);pose('cheer',1300);say(w,1300);st.pup.hop=.2;buzz([30,40,80]);
 }
-function stepUp(m){if(m%5===0){megaMoment(m);return}ping(m);pop(st.pup.x,FLOOR-222,'x'+m+'!','url(#rb)',30);if(m===2)say('Combo!',800)}
+function stepUp(m){if(m%5===0){megaMoment(m);return}ping(m);pop(300,104,'x'+m+'!','url(#rb)',30);if(m===2)say('Combo!',800)}
 function stun(){st.pup.stun=.8;dizzy.setAttribute('display','inline')}
 function showBanner(txt){$('#bantxt').textContent=txt;$('#bantxt').setAttribute('class','ban'+(txt.length<4?' n':''));banner.setAttribute('display','inline');banner.classList.remove('in');void banner.getBoundingClientRect();banner.classList.add('in')}
 const hideBanner=()=>banner.setAttribute('display','none');
@@ -588,7 +586,7 @@ function caught(it){
   return}
  if(it.good){const before=mMain(s.streak);s.streak++;s.good++;const mult=mMain(s.streak),pts=100*mult;s.score+=pts;s.mood=clamp(s.mood+6,0,100);
   pop(it.x,it.y-34,'+'+pts,K.teal);comboSound(s.streak);if(mult>before)stepUp(mult);else if(Math.random()<.3)say(any(YAY),900);hop()}
- else{comboBreak(s.streak);buzz(60);if(s.streak>=4)pop(pp.x,FLOOR-178,'Combo lost',K.purple,22);s.streak=0;s.bad++;s.score=Math.max(0,s.score-75);s.mood=clamp(s.mood-14,0,100);pop(it.x,it.y-34,'OUCH! -75',K.pink);SFX.bad();say(SAY[it.k]);pose('palm',1300);stun();shake()}
+ else{comboBreak(s.streak);buzz(60);if(s.streak>=4)pop(300,104,'Combo lost',K.purple,22);s.streak=0;s.bad++;s.score=Math.max(0,s.score-75);s.mood=clamp(s.mood-14,0,100);pop(it.x,it.y-34,'OUCH! -75',K.pink);SFX.bad();say(SAY[it.k]);pose('palm',1300);stun();shake()}
  const [tx,ty]=TARGET[it.k];
  s.flies.push({g:it.g,x0:it.x,y0:it.y,x1:tx,y1:ty,t:0,d:.5,r:it.r,done:()=>apply(it)});
  $('#live').textContent=it.good?'Caught a glowing piece':'Ouch, a spiky one: '+SAY[it.k];
